@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* ─── Design Token System (Tailwind v4 @theme) ─────────────────────────── */
+@theme {
+  /* Fonts */
+  --font-headline: var(--font-space-grotesk), "Space Grotesk", monospace;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+
+  /* Color Palette — Dark Terminal Theme */
+  --color-background:               #131315;
+  --color-surface:                  #131315;
+  --color-surface-dim:              #0e0e10;
+  --color-surface-bright:           #39393b;
+  --color-surface-container-lowest: #0e0e10;
+  --color-surface-container-low:    #1b1b1d;
+  --color-surface-container:        #1f1f21;
+  --color-surface-container-high:   #2a2a2c;
+  --color-surface-container-highest:#353437;
+  --color-surface-variant:          #353437;
+
+  --color-primary:                  #76dd75;
+  --color-primary-container:        #007a1f;
+  --color-primary-fixed:            #92fa8e;
+  --color-primary-fixed-dim:        #76dd75;
+  --color-on-primary:               #00390a;
+  --color-on-primary-container:     #a1ff9b;
+  --color-on-primary-fixed:         #002204;
+  --color-on-primary-fixed-variant: #005312;
+  --color-inverse-primary:          #006e1b;
+
+  --color-secondary:                #b9f1ff;
+  --color-secondary-container:      #00e0ff;
+  --color-secondary-fixed:          #a5eeff;
+  --color-secondary-fixed-dim:      #00daf8;
+  --color-on-secondary:             #00363f;
+  --color-on-secondary-container:   #005f6d;
+  --color-on-secondary-fixed:       #001f25;
+  --color-on-secondary-fixed-variant:#004e5a;
+
+  --color-tertiary:                 #ffb2b8;
+  --color-tertiary-container:       #d10044;
+  --color-tertiary-fixed:           #ffdadb;
+  --color-tertiary-fixed-dim:       #ffb2b8;
+  --color-on-tertiary:              #67001d;
+  --color-on-tertiary-container:    #ffe2e3;
+  --color-on-tertiary-fixed:        #40000f;
+  --color-on-tertiary-fixed-variant:#91002d;
+
+  --color-on-background:            #e4e2e4;
+  --color-on-surface:               #e4e2e4;
+  --color-on-surface-variant:       #becab8;
+
+  --color-outline:                  #889484;
+  --color-outline-variant:          #3f4a3c;
+
+  --color-inverse-surface:          #e4e2e4;
+  --color-inverse-on-surface:       #303032;
+
+  --color-surface-tint:             #76dd75;
+
+  --color-error:                    #ffb4ab;
+  --color-error-container:          #93000a;
+  --color-on-error:                 #690005;
+  --color-on-error-container:       #ffdad6;
+
+  /* Spacing */
+  --spacing-base:   4px;
+  --spacing-xs:     8px;
+  --spacing-sm:     16px;
+  --spacing-md:     24px;
+  --spacing-lg:     48px;
+  --spacing-xl:     80px;
+  --spacing-gutter: 24px;
+  --spacing-margin: 32px;
+
+  /* Border Radius */
+  --radius-sm:   0.125rem;
+  --radius:      0.25rem;
+  --radius-md:   0.375rem;
+  --radius-lg:   0.5rem;
+  --radius-xl:   0.75rem;
+  --radius-full: 9999px;
+}
+
+/* ─── Global Reset & Base ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Custom Utility Classes ───────────────────────────────────────────── */
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Card hover — green glow lift */
+.card-hover {
+  transition: all 0.2s ease-in-out;
+}
+.card-hover:hover {
+  box-shadow: 0px 4px 20px rgba(118, 221, 117, 0.12);
+  transform: translateY(-2px);
+  border-color: var(--color-primary) !important;
+}
+
+/* Job card green glow shadow */
+.job-card-hover:hover {
+  box-shadow: 0px 0px 15px rgba(0, 255, 65, 0.2);
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink::after {
+  content: "_";
+  animation: blink 1s step-end infinite;
+  color: var(--color-primary);
+}
+
+/* Progress bar fill animation */
+@keyframes fill-progress {
+  from { width: 0%; }
+  to { width: var(--progress-width); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-container-low);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline-variant);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
